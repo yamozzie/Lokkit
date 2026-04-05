@@ -1,0 +1,572 @@
+openapi: 3.0.4
+info:
+  title: Lokkit API
+  description: API for Lokkit
+  contact:
+    email: alistanov.said@yandex.ru
+  version: 0.0.1
+tags:
+  - name: auth
+    description: Всё, что связано с пользователями и сессиями
+  - name: folders
+    description: Папки для организации элементов хранилища
+  - name: Vault_items
+    description: Элементы хранилища, такие как пароли, карты и заметки
+  - name: files
+    description: Файлы, прикрепленные к элементам хранилища
+paths:
+  /auth/register:
+    summary: Зарегистрировать пользователя
+    post:
+      summary: Регистрация пользователя
+      description: Регистрация пользователя
+      operationId: registerUser
+      responses:
+        '201':
+          description: Пользователь успешно зарегистрирован
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/User'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+  /auth/login:
+    summary: Вход пользователя
+    post:
+      summary: Вход пользователя
+      description: Вход пользователя
+      operationId: loginUser
+      responses:
+        '202':
+          description: Пользователь успешно вошел
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+  /auth/logout:
+    summary: Выход пользователя
+    post:
+      summary: Выход пользователя
+      description: Выход пользователя
+      operationId: logoutUser
+      responses:
+        '204':
+          description: Пользователь успешно вышел
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+  /auth/logout-all:
+    summary: Выход пользователя со всех устройств
+    post:
+      summary: Выход пользователя со всех устройств
+      description: Выход пользователя со всех устройств
+      operationId: logoutUserFromAllDevices
+      responses:
+        '204':
+          description: Пользователь успешно вышел со всех устройств
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+  /auth/sessions:
+    summary: Получить активные сессии пользователя
+    get:
+      summary: Получить активные сессии пользователя
+      description: Получить активные сессии пользователя
+      operationId: getUserSessions
+      responses:
+        '200':
+          description: Активные сессии успешно получены
+          content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Session'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+  /auth/sessions/{sessionId}:
+    summary: Удалить сессию пользователя
+    delete:
+      summary: Удалить сессию пользователя
+      description: Удалить сессию пользователя
+      operationId: deleteUserSession
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Сессия успешно удалена
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+  /auth/me:
+    summary: Получить информацию о текущем пользователе
+    get:
+      summary: Получить информацию о текущем пользователе
+      description: Получить информацию о текущем пользователе
+      operationId: getCurrentUser
+      responses:
+        '200':
+          description: Информация о пользователе успешно получена
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/User'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - auth
+
+  /folders:
+    summary: Управление папками
+    post:
+      summary: Создать папку
+      description: Создать папку для организации элементов хранилища
+      operationId: createFolder
+      responses:
+        '201':
+          description: Папка успешно создана
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Folder'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - folders
+    get:
+      summary: Получить все папки пользователя
+      description: Получить все папки, принадлежащие текущему пользователю
+      operationId: getUserFolders
+      responses:
+        '200':
+          description: Папки успешно получены
+          content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Folder'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - folders
+  /folders/{folderId}:
+    summary: Управление папкой
+    get:
+      summary: Папка + дочерние папки
+      description: Получить информацию о папке и её дочерних папках (рекурсивно)
+      operationId: getFolderById
+      parameters:
+        - name: folderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Папка успешно получена
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Folder'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - folders
+    patch:
+      summary: Обновить папку
+      description: Обновить имя папки или переместить её
+      operationId: updateFolder
+      parameters:
+        - name: folderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Папка успешно обновлена
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Folder'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - folders
+    delete:
+      summary: Удалить папку
+      description: Удалить папку и все её содержимое (включая вложенные папки и элементы хранилища)
+      operationId: deleteFolder
+      parameters:
+        - name: folderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Папка успешно удалена
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - folders
+  
+  /vault:
+    summary: Управление элементами хранилища
+    post:
+      summary: Создать элемент хранилища
+      description: Создать новый элемент хранилища (пароль, карту или заметку)
+      operationId: createVaultItem
+      responses:
+        '201':
+          description: Элемент хранилища успешно создан
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Vault_items'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - Vault_items
+    get:
+      summary: Получить все элементы хранилища пользователя
+      description: Получить все элементы хранилища, принадлежащие текущему пользователю
+      operationId: getUserVaultItems
+      responses:
+        '200':
+          description: Элементы хранилища успешно получены
+          content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Vault_items'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - Vault_items
+  /vault/{itemId}:
+    summary: Управление элементом хранилища
+    get:
+      summary: Получить элемент хранилища
+      description: Получить информацию об элементе хранилища по его ID
+      operationId: getVaultItemById
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Элемент хранилища успешно получен
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Vault_items'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - Vault_items
+    patch:
+      summary: Обновить элемент хранилища
+      description: Обновить элемент хранилища (например, изменить имя или переместить в другую папку)
+      operationId: updateVaultItem
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Элемент хранилища успешно обновлен
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Vault_items'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - Vault_items
+    delete:
+      summary: Удалить элемент хранилища
+      description: Удалить элемент хранилища по его ID
+      operationId: deleteVaultItem
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Элемент хранилища успешно удален
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - Vault_items
+  /folders/{folderId}/vault:
+    summary: Получить элементы хранилища в папке
+    get:
+      summary: Получить элементы хранилища в папке
+      description: Получить все элементы хранилища, находящиеся в указанной папке
+      operationId: getVaultItemsInFolder
+      parameters:
+        - name: folderId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Элементы хранилища успешно получены
+          content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Vault_items'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - Vault_items
+  /vault/{itemId}/files:
+    summary: Получить файлы элемента хранилища
+    get:
+      summary: Получить файлы элемента хранилища
+      description: Получить все файлы, прикрепленные к указанному элементу хранилища
+      operationId: getFilesForVaultItem
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Файлы успешно получены
+          content:
+              application/json:
+                schema:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/Files'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - files
+    post:
+      summary: Прикрепить файл к элементу хранилища
+      description: Прикрепить новый файл к указанному элементу хранилища
+      operationId: attachFileToVaultItem
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '201':
+          description: Файл успешно прикреплен
+          content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Files'
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - files
+  /files/{fileId}/download:
+    summary: Скачать файл
+    get:
+      summary: Скачать файл
+      description: Скачать файл по его ID
+      operationId: downloadFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Файл успешно скачан
+          content:
+              application/octet-stream:
+                schema:
+                  type: string
+                  format: binary
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - files
+    delete:
+      summary: Удалить файл
+      description: Удалить файл по его ID
+      operationId: deleteFile
+      parameters:
+        - name: fileId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Файл успешно удален
+        default:
+          description: Ошибка по умолчанию
+      tags:
+        - files
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 'efegnhkt486-fl23l4gkcxl-fknhi965jnn'
+        email:
+          type: string
+          example: 'example@example.com'
+        password_hash:
+          type: string
+          example: 'fkk34n2jfi235jn2n23ijt23n5i'
+        created_at:
+          type: string
+          format: date-time
+          example: '2025-01-01'
+        last_login_at:
+          type: string
+          format: date-time
+          example: '2025-01-01'
+    Session:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 'fdf-2342-fds'
+        user_id:
+          type: string
+          format: uuid
+          example: '9j4jf-423-t2f'
+        token_hash:
+          type: string
+          example: 'fdf-2342-fds'
+        ip_address:
+          type: string
+          example: '192.168.0.1'
+        user_agent:
+          type: string
+          example: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
+        created_at:
+          type: string
+          format: date-time
+          example: '2025-01-01'
+        expires_at:
+          type: string
+          format: date-time
+          example: '2025-01-02'
+    Folder:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: '434k-fkek-341'
+        user_id:
+          type: string
+          format: uuid
+          example: '9j4jf-423-t2f'
+        parent_id:
+          type: string
+          format: uuid
+          example: 'dff-fdsfd-fdfsd'
+        name:
+          type: string
+          example: 'passwords'
+    Vault_items:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 'rfoeff-432kl-fsd'
+        user_id:
+          type: string
+          format: uuid
+          example: 'fdskfk-fds32-fds'
+        folder_id:
+          type: string
+          format: uuid
+          example: 'fldslfs-fsdf-sd'
+        type:
+          type: string
+          format: enum
+          enum:
+            - credential
+            - card
+            - note
+          example: 'password'
+        encrypted_data:
+          type: string
+          example: 'fdf-2342-fds'
+        iv:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          example: '2025-01-01'
+    Files:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          example: 'rfoeff-432kl-fsd'
+        user_id:
+          type: string
+          format: uuid
+          example: 'fdskfk-fds32-fds'
+        vault_item_id:
+          type: string
+          format: uuid
+          example: 'fldslfs-fsdf-sd'
+        mime_type:
+          type: string
+          example: 'image/png'
+        size_bytes:
+          type: integer
+          example: 2048
+        iv:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          example: '2025-01-01'
