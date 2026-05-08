@@ -1,6 +1,0 @@
-packages:
-  - 'api'
-  - 'web'
-allowBuilds:
-  '@nestjs/core': true
-  unrs-resolver: false
