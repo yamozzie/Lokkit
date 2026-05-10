@@ -1,0 +1,88 @@
+import * as bcrypt from 'bcrypt';
+import * as crypto from 'crypto';
+
+import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { User } from '../users/user.entity';
+import { Repository } from 'typeorm';
+import { Session } from '../sessions/session.entity';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+
+@Injectable()
+export class AuthService {
+    constructor(
+        @InjectRepository(User)
+        private usersRepository: Repository<User>,
+
+        @InjectRepository(Session)
+        private sessionsRepository: Repository<Session>
+    ) {}
+
+    async register(dto: RegisterDto) {
+        const existing = await this.usersRepository.findOne({ where: { email: dto.email}});
+        if (existing) {
+            throw new ConflictException('Email already in use');
+        }
+
+        const passwordHash = await bcrypt.hash(dto.password, 12);
+
+        const user = this.usersRepository.create({
+            name: dto.name,
+            email: dto.email,
+            passwordHash,
+        })
+
+        await this.usersRepository.save(user);
+
+        return { message: 'User registered successfully' };
+    }
+
+    async login(dto: LoginDto, ipAddress: string, userAgent: string) {
+        const user = await this.usersRepository.findOne({ where: { email: dto.email } })
+
+        if (!user) {
+            throw new UnauthorizedException('Invalid email or password');
+        }
+
+        const isPasswordValid = await bcrypt.compare(dto.password, user.passwordHash)
+
+        if (!isPasswordValid) {
+            throw new UnauthorizedException('Invalid email or password');
+        }
+
+        const token = crypto.randomBytes(32).toString('hex');
+        const tokenHash = await bcrypt.hash(token, 10)
+
+        const expiresAt = new Date()
+        
+        expiresAt.setDate(expiresAt.getDate() + 7)
+
+        const session = this.sessionsRepository.create({
+            userId: user.id,
+            tokenHash,
+            ipAddress,
+            userAgent,
+            expiresAt,
+          });
+
+        await this.sessionsRepository.save(session)
+
+        await this.usersRepository.update(user.id, {
+            lastLoginAt: new Date(),
+        });
+
+        return {
+            token,
+            expiresAt,
+        }
+    }
+
+    async logout(sessionId: string, userId: string) {
+        await this.sessionsRepository.delete({ 
+            id: sessionId,
+            userId: userId
+        });
+        return { message: 'User logged out successfully' }
+    }
+}

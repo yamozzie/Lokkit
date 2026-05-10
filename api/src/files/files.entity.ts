@@ -3,7 +3,7 @@ import { User } from "../users/user.entity";
 import { VaultItem } from "../vault-items/vault-items.entity";
 
 @Entity('files')
-export class Files {
+export class File {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
 

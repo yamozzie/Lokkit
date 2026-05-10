@@ -1,0 +1,48 @@
+import { Body, Controller, Post, Req, Res } from '@nestjs/common';
+import { AuthService } from './auth.service';
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import type { Request, Response } from 'express';
+import { CurrentSession, CurrentUser } from './decorators/current-user.decorator';
+import { User } from '../users/user.entity';
+import { Session } from '../sessions/session.entity';
+
+@Controller('auth')
+export class AuthController {
+    constructor(private readonly authService: AuthService) {}
+
+    @Post('register')
+    async register(@Body() dto: RegisterDto) {
+        return await this.authService.register(dto)
+    }
+
+    @Post('login')
+    async login(@Body() dto: LoginDto, 
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response 
+    ) {
+        const ipAddress = req.ip || ''
+        const userAgent = req.headers['user-agent'] || ''
+
+        const result = await this.authService.login(dto, ipAddress, userAgent)
+
+        res.cookie('session_token', result.token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'strict',
+            expires: result.expiresAt
+        })
+
+        return { message: 'User logged in successfully' };
+    }
+
+    @Post('logout')
+    async logout(
+        @CurrentUser() user: User,
+        @CurrentSession() session: Session,
+        @Res({ passthrough: true }) res: Response
+    ) {
+        await this.authService.logout(session.id, user.id)
+        res.clearCookie('session_token')
+    }
+}

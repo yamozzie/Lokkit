@@ -1,16 +1,44 @@
+import * as path from 'path';
+import * as dotenv from 'dotenv';
+
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { AppDataSource } from '../../db/data-source';
 import { FoldersModule } from './folders/folders.module';
 import { VaultItemsModule } from './vault-items/vaultItems.module';
 import { SessionsModule } from './sessions/sessions.module';
+import { AuthModule } from './auth/auth.module';
+import { User } from './users/user.entity';
+import { Session } from './sessions/session.entity';
+import { Folder } from './folders/folder.entity';
+import { VaultItem } from './vault-items/vault-items.entity';
+import { File } from './files/files.entity';
+
+const envFile = process.env.NODE_ENV === 'production'
+  ? '.env.production'
+  : '.env.development';
+
+dotenv.config({ path: path.resolve(process.cwd(), envFile) });
 
 @Module({
-  imports: [UsersModule, FoldersModule, VaultItemsModule, SessionsModule,
-    TypeOrmModule.forRoot(AppDataSource.options)
+  imports: [
+    AuthModule,
+    UsersModule,
+    FoldersModule,
+    VaultItemsModule,
+    SessionsModule,
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT),
+      username: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database: process.env.DB_NAME,
+      entities: [User, Session, Folder, VaultItem, File],
+      synchronize: false,
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],

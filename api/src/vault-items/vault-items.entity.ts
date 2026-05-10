@@ -1,13 +1,16 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { User } from "../users/user.entity";
 import { Folder } from "../folders/folder.entity";
-import { Files } from "../files/files.entity";
+import { File } from "../files/files.entity";
 
-export enum VaultItemType {
-    LOGIN = 'login',
-    NOTE = 'note',
-    CARD = 'card',
-}
+export const VaultItemType = {
+  LOGIN: 'login',
+  NOTE: 'note',
+  CARD: 'card',
+  FILE: 'file',
+} as const;
+
+export type VaultItemType = typeof VaultItemType[keyof typeof VaultItemType];
 
 @Entity('vault_items')
 export class VaultItem {
@@ -20,7 +23,7 @@ export class VaultItem {
     @Column({ name: 'folder_id', nullable: true })
     folderId!: string | null;
 
-    @Column({ type: 'enum', enum: VaultItemType })
+    @Column({ type: 'varchar' })
     type!: VaultItemType;
 
     @Column()
@@ -43,6 +46,6 @@ export class VaultItem {
     @JoinColumn({ name: 'folder_id' })
     folder!: Folder | null;
 
-    @ManyToOne(() => Files, files => files.vaultItem)
-    files!: Files[];
+    @ManyToOne(() => File, files => files.vaultItem)
+    files!: File[];
 }

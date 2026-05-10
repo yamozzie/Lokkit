@@ -14,11 +14,14 @@ export class User {
     @Column({ unique: true })
     email!: string;
     
-    @Column()
+    @Column({ name: 'password_hash' })
     passwordHash!: string;
 
-    @CreateDateColumn()
+    @CreateDateColumn({ name: 'created_at' })
     createdAt!: Date;
+
+    @Column({name: 'last_login_at', type: 'timestamp', nullable: true, default: null})
+    lastLoginAt!: Date | null;
 
     @OneToMany(() => Session, session => session.user)
     sessions!: Session[];

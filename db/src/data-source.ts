@@ -1,6 +1,11 @@
 import { DataSource } from 'typeorm';
 import * as path from 'path';
 import * as dotenv from 'dotenv';
+import { User } from '../../api/src/users/user.entity';
+import { Session } from '../../api/src/sessions/session.entity';
+import { Folder } from '../../api/src/folders/folder.entity';
+import { File } from '../../api/src/files/files.entity';
+import { VaultItem } from '../../api/src/vault-items/vault-items.entity';
 
 const envFile = process.env.NODE_ENV === 'production'
   ? '.env.production'
@@ -15,7 +20,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  entities: [path.join(process.cwd(), 'api/src/**/*.entity{.ts,.js}')],
-  migrations: [path.join(process.cwd(), 'db/migrations/*{.ts,.js}')],
+  entities: [User, Session, Folder, File, VaultItem],
+  migrations: [path.join(process.cwd(), 'db/src/migrations/*{.ts,.js}')],
   synchronize: false,
 });
