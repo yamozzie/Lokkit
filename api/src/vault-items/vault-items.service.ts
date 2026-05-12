@@ -26,9 +26,9 @@ export class VaultItemsService {
     }
 
     async findOne(userId: string, id: string) {
-        const item = this.vaultItemsRepository.findOne({ where: {userId, id} })
+        const item = this.vaultItemsRepository.findOne({ where: { userId, id } })
         if (!item) {
-            throw new NotFoundException('Record was not found')
+            throw new NotFoundException('Record not found')
         }
         return item
     }
@@ -39,7 +39,7 @@ export class VaultItemsService {
     }
 
     async delete(userId: string, id: string) {
-        await this.findOne(userId, id)
+        await this.findOne(userId, id);
         return await this.vaultItemsRepository.delete({ id })
     }
 }

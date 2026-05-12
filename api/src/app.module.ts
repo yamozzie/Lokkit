@@ -39,7 +39,7 @@ dotenv.config({ path: path.resolve(process.cwd(), envFile) });
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
       entities: [User, Session, Folder, VaultItem, File],
-      synchronize: false,
+      synchronize: process.env.NODE_ENV !== 'production'
     }),
   ],
   controllers: [AppController],

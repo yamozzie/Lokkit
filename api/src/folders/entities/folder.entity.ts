@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { User } from "../users/user.entity";
+import { User } from "../../users/user.entity";
 
 @Entity('folders')
 export class Folder {
@@ -22,7 +22,7 @@ export class Folder {
     @JoinColumn({ name: 'user_id' })
     user!: User;
 
-    @ManyToOne(() => Folder, folder => folder.children, { nullable: true })
+    @ManyToOne(() => Folder, folder => folder.children, { nullable: true, onDelete: 'CASCADE' })
     @JoinColumn({ name: 'parent_id' })
     parent!: Folder | null;
 
