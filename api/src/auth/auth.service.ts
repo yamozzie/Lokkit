@@ -79,10 +79,10 @@ export class AuthService {
     }
 
     async logout(sessionId: string, userId: string) {
-        await this.sessionsRepository.delete({ 
-            id: sessionId,
-            userId: userId
-        });
+        const result = await this.sessionsRepository.delete({ id: sessionId, userId: userId });
+        if (result.affected === 0) {
+            throw new UnauthorizedException('Session not found');
+        }
         return { message: 'User logged out successfully' }
     }
 }
