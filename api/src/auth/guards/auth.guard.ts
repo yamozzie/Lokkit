@@ -36,8 +36,6 @@ import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
       const req = context.switchToHttp().getRequest();
 
       const token = req.cookies?.['session_token']
-      console.log(token)
-      console.log(req)
       if (!token) {
         throw new UnauthorizedException('Authorization required')
       }
