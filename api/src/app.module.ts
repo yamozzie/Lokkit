@@ -15,6 +15,8 @@ import { Session } from './sessions/session.entity';
 import { Folder } from './folders/folder.entity';
 import { VaultItem } from './vault-items/vault-items.entity';
 import { File } from './files/files.entity';
+import { APP_GUARD } from '@nestjs/core';
+import { AuthGuard } from './auth/guards/auth.guard';
 
 const envFile = process.env.NODE_ENV === 'production'
   ? '.env.production'
@@ -41,6 +43,11 @@ dotenv.config({ path: path.resolve(process.cwd(), envFile) });
     }),
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthGuard,
+    }
+  ],
 })
 export class AppModule {}

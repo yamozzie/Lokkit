@@ -1,4 +1,3 @@
-// src/auth/guards/auth.guard.ts
 import {
     CanActivate,
     ExecutionContext,
@@ -8,15 +7,17 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, MoreThan } from 'typeorm';
 import { Session } from '../../sessions/session.entity';
-import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto'
 
 import { User } from '../../users/user.entity';
-import { Observable } from 'rxjs';
+import { Reflector } from '@nestjs/core';
+import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
   
   @Injectable()
   export class AuthGuard implements CanActivate {
     constructor(
+      private reflector: Reflector,
+
       @InjectRepository(Session)
       private sessionsRepository: Repository<Session>,
 
@@ -25,6 +26,13 @@ import { Observable } from 'rxjs';
     ) {}
 
     async canActivate(context: ExecutionContext): Promise<boolean> {
+      const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+        context.getHandler(),
+        context.getClass()
+      ]);
+
+      if (isPublic) return true;
+
       const req = context.switchToHttp().getRequest();
 
       const token = req.cookies?.['session_token']

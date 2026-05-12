@@ -7,16 +7,19 @@ import { CurrentSession, CurrentUser } from './decorators/current-user.decorator
 import { User } from '../users/user.entity';
 import { Session } from '../sessions/session.entity';
 import { AuthGuard } from './guards/auth.guard';
+import { Public } from './decorators/public.decorator';
 
 @Controller('auth')
 export class AuthController {
     constructor(private readonly authService: AuthService) {}
 
+    @Public()
     @Post('register')
     async register(@Body() dto: RegisterDto) {
         return await this.authService.register(dto)
     }
 
+    @Public()
     @Post('login')
     async login(@Body() dto: LoginDto, 
     @Req() req: Request,
