@@ -8,6 +8,8 @@ import { Repository } from 'typeorm';
 import { Session } from '../sessions/session.entity';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
+import { AuditLogService } from '../audit-log/audit-log.service';
+import { AuditAction, AuditEntity } from '../audit-log/entities/audit-log.entity';
 
 @Injectable()
 export class AuthService {
@@ -16,7 +18,9 @@ export class AuthService {
         private usersRepository: Repository<User>,
 
         @InjectRepository(Session)
-        private sessionsRepository: Repository<Session>
+        private sessionsRepository: Repository<Session>,
+        
+        private auditLogService: AuditLogService
     ) {}
 
     async register(dto: RegisterDto) {
@@ -48,6 +52,13 @@ export class AuthService {
         const isPasswordValid = await bcrypt.compare(dto.password, user.passwordHash)
 
         if (!isPasswordValid) {
+            await this.auditLogService.log({
+                userId: user.id,
+                action: AuditAction.LOGIN_FAILED,
+                ipAddress,
+                userAgent
+            })
+
             throw new UnauthorizedException('Invalid email or password');
         }
 
@@ -67,6 +78,14 @@ export class AuthService {
           });
 
         await this.sessionsRepository.save(session)
+        await this.auditLogService.log({
+            userId: user.id,
+            action: AuditAction.LOGIN,
+            entityType: AuditEntity.SESSION,
+            entityId: session.id,
+            ipAddress,
+            userAgent
+        })
 
         await this.usersRepository.update(user.id, {
             lastLoginAt: new Date(),
@@ -83,6 +102,15 @@ export class AuthService {
         if (result.affected === 0) {
             throw new UnauthorizedException('Session not found');
         }
+
+        await this.auditLogService.log({
+            userId,
+            action: AuditAction.LOGOUT,
+            entityType: AuditEntity.SESSION,
+            entityId: sessionId,
+            ipAddress: '',
+            userAgent: ''
+        })
         return { message: 'User logged out successfully' }
     }
 }
