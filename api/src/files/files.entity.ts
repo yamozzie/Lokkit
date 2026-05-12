@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { User } from "../users/user.entity";
-import { VaultItem } from "../vault-items/vault-items.entity";
+import { VaultItem } from "../vault-items/entities/vault-items.entity";
 
 @Entity('files')
 export class File {

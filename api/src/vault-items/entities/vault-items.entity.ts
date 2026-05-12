@@ -1,7 +1,7 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
-import { User } from "../users/user.entity";
-import { Folder } from "../folders/folder.entity";
-import { File } from "../files/files.entity";
+import { User } from "../../users/user.entity";
+import { Folder } from "../../folders/entities/folder.entity";
+import { File } from "../../files/files.entity";
 
 export const VaultItemType = {
   LOGIN: 'login',

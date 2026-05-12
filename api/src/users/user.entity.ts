@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { Folder } from "../folders/folder.entity";
-import { VaultItem } from "../vault-items/vault-items.entity";
+import { Folder } from "../folders/entities/folder.entity";
+import { VaultItem } from "../vault-items/entities/vault-items.entity";
 import { Session } from "../sessions/session.entity";
 
 @Entity('users')
