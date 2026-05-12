@@ -1,7 +1,7 @@
 {
   "name": "lokkit",
-  "version": "0.0.1",
-  "description": "",
+  "version": "0.1.0",
+  "description": "Online storage of user credentials",
   "main": "index.js",
   "scripts": {
     "build": "nest build",
