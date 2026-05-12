@@ -4,7 +4,7 @@ import * as dotenv from 'dotenv';
 import { User } from '../../api/src/users/user.entity';
 import { Session } from '../../api/src/sessions/session.entity';
 import { Folder } from '../../api/src/folders/entities/folder.entity';
-import { File } from '../../api/src/files/files.entity';
+import { File } from '../../api/src/files/entities/files.entity';
 import { VaultItem } from '../../api/src/vault-items/entities/vault-items.entity';
 
 const envFile = process.env.NODE_ENV === 'production'

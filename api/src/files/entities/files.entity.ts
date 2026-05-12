@@ -1,6 +1,6 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
-import { User } from "../users/user.entity";
-import { VaultItem } from "../vault-items/entities/vault-items.entity";
+import { User } from "../../users/user.entity";
+import { VaultItem } from "../../vault-items/entities/vault-items.entity";
 
 @Entity('files')
 export class File {
@@ -16,8 +16,8 @@ export class File {
     @Column({ name: 'original_name' })
     originalName!: string;
 
-    @Column({ name: 'storage_path' })
-    storagePath!: string;
+    @Column({ type: 'bytea' })
+    data!: Buffer;
 
     @Column({ name: 'mime_type' })
     mimeType!: string;

@@ -26,7 +26,7 @@ export class VaultItemsService {
     }
 
     async findOne(userId: string, id: string) {
-        const item = this.vaultItemsRepository.findOne({ where: { userId, id } })
+        const item = await this.vaultItemsRepository.findOne({ where: { userId, id } })
         if (!item) {
             throw new NotFoundException('Record not found')
         }

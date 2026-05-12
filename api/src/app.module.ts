@@ -14,9 +14,10 @@ import { User } from './users/user.entity';
 import { Session } from './sessions/session.entity';
 import { Folder } from './folders/entities/folder.entity';
 import { VaultItem } from './vault-items/entities/vault-items.entity';
-import { File } from './files/files.entity';
+import { File } from './files/entities/files.entity';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth/guards/auth.guard';
+import { FilesModule } from './files/files.module';
 
 const envFile = process.env.NODE_ENV === 'production'
   ? '.env.production'
@@ -31,6 +32,7 @@ dotenv.config({ path: path.resolve(process.cwd(), envFile) });
     FoldersModule,
     VaultItemsModule,
     SessionsModule,
+    FilesModule,
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST,

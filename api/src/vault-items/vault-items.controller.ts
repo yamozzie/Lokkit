@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Patch, Post } from '@nestjs/common';
 import { VaultItemsService } from './vault-items.service';
 import { CreateVaultItemDto } from './dto/create_vault-item.dto';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -20,17 +20,17 @@ export class VaultItemsController {
     }
 
     @Get(':id')
-    async findOne(@CurrentUser() user: User, @Param('id') id: string) {
+    async findOne(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
         return await this.vaultItemsService.findOne(user.id, id)
     }
 
     @Patch(':id')
-    async update(@CurrentUser() user: User, @Param('id') id: string, @Body() dto: UpdateVaultItemDto) {
+    async update(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateVaultItemDto) {
         return this.vaultItemsService.update(user.id, id, dto)
     }
 
     @Delete(':id')
-    async delete(@CurrentUser() user: User, @Param('id') id: string) {
+    async delete(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
         return this.vaultItemsService.delete(user.id, id)
     }
 }
