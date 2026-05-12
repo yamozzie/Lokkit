@@ -6,6 +6,7 @@ import type { Request, Response } from 'express';
 import { CurrentSession, CurrentUser } from './decorators/current-user.decorator';
 import { User } from '../users/user.entity';
 import { Session } from '../sessions/session.entity';
+import { AuthGuard } from './guards/auth.guard';
 
 @Controller('auth')
 export class AuthController {
@@ -37,6 +38,7 @@ export class AuthController {
     }
 
     @Post('logout')
+    @UseGuards(AuthGuard)
     async logout(
         @CurrentUser() user: User,
         @CurrentSession() session: Session,

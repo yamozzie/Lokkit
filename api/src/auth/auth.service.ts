@@ -52,7 +52,7 @@ export class AuthService {
         }
 
         const token = crypto.randomBytes(32).toString('hex');
-        const tokenHash = await bcrypt.hash(token, 10)
+        const tokenHash = crypto.createHash('sha256').update(token).digest('hex')
 
         const expiresAt = new Date()
         
