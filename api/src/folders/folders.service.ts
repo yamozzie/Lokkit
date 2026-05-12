@@ -46,11 +46,11 @@ export class FoldersService {
 
     async update(userId: string, id: string, dto: UpdateFolderDto) {
         await this.findOne(userId, id)
-        return this.foldersRepository.update({ id }, dto)
+        return this.foldersRepository.update({ id, userId }, dto)
     }
 
     async delete(userId: string, id: string) {
         await this.findOne(userId, id)
-        return this.foldersRepository.delete({ id })
+        return this.foldersRepository.delete({ id, userId })
     }
 }

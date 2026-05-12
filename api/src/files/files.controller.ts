@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, Param, Post, Res, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, Param, ParseUUIDPipe, Post, Res, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FilesService } from './files.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -40,12 +40,12 @@ export class FilesController {
     }
 
     @Get(':id')
-    async findOne(@CurrentUser() user: User, @Param('id') id: string) {
+    async findOne(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
         return await this.filesService.findOne(user.id, id)
     }
 
     @Get(':id/download')
-    async download(@CurrentUser() user: User, @Param('id') id: string, @Res() res: Response) {
+    async download(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string, @Res() res: Response) {
         const file = await this.filesService.download(user.id, id)
         res.setHeader('Content-Type', file.mimeType)
         res.setHeader('Content-Disposition', `attachment; filename="${file.originalName}"`)
@@ -53,7 +53,7 @@ export class FilesController {
     }
 
     @Delete(':id')
-    async delete(@CurrentUser() user: User, @Param('id') id: string) {
+    async delete(@CurrentUser() user: User, @Param('id', ParseUUIDPipe) id: string) {
         return await this.filesService.delete(user.id, id)
     }
 }
