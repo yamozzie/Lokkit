@@ -8,7 +8,7 @@ class AppRouter {
     }
 
     navigate(path: string) {
-        window.location.hash = path
+        history.pushState(null, '', path)
     }
 
     notFound(handler: () => void): this {
@@ -17,7 +17,7 @@ class AppRouter {
     }
 
     private resolve(): void {
-        const hash = window.location.hash.slice(1) || '/'
+        const hash = window.location.pathname || '/'
         const route = this.routes.find(r => r.path === hash)
 
         if (route) {
@@ -28,7 +28,7 @@ class AppRouter {
     }
 
     start(): void {
-        window.addEventListener('hashchange', () => this.resolve())
+        window.addEventListener('popstate', () => this.resolve())
         this.resolve()
     }
 }
