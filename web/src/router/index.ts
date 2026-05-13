@@ -9,6 +9,7 @@ class AppRouter {
 
     navigate(path: string) {
         history.pushState(null, '', path)
+        this.resolve()
     }
 
     notFound(handler: () => void): this {

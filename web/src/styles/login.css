@@ -17,8 +17,13 @@
 
 .logo {
     display: flex;
+    align-items: center;
     gap: 10px;
     margin-bottom: 15px;
+}
+
+.logo-icon {
+    height: 40px;
 }
 
 .logo-text {
@@ -44,6 +49,12 @@
 }
 
 .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.login-form__div {
     display: flex;
     flex-direction: column;
     gap: 15px;

@@ -2,8 +2,8 @@
             <div class="login-modal modal">
                 <header class="login-header">
                     <div class="logo">
-                        <div class="logo-icon">
-                            <img src="../web/public/images/lokkit-logo.svg" alt="">
+                        <div class="logo-div">
+                            <img src="/images/lokkit-logo.svg" class="logo-icon" alt="">
                         </div>
                         <h1 class="logo-text">Lokkit</h1>
                     </div>
@@ -11,17 +11,21 @@
                     <p class="header__description">Доступ к вашим зашифрованным данным.</p>
                 </header>
                 <main class="login-main">
-                    <div class="login-form">
-                        <label class="login-form__label">Email</label>
-                        <input type="text" class="login-form__input" placeholder="user@example.com">
-                    </div>
-                    <div class="login-form">
-                        <label class="login-form__label">Пароль</label>
-                        <input type="password" class="login-form__input" placeholder="Password123">
-                    </div>
+                    <form name="login-form" class="login-form">
+                        <div class="login-form__div">
+                            <label class="login-form__label">Email</label>
+                            <input name="login-form-email__input" 
+                            type="text" class="login-form__input" placeholder="user@example.com">
+                        </div>
+                        <div class="login-form__div">
+                            <label class="login-form__label">Пароль</label>
+                            <input name="login-form-password__input"
+                            type="password" class="login-form__input" placeholder="Введите пароль">
+                        </div>
+                    </form>
                 </main>
                 <footer class="login-footer">
-                    <button class="login-button auth-button">Войти в Lokkit</button>
+                    <button type="submit" class="login-button auth-button">Войти в Lokkit</button>
                     <div class="divider">
                     <span>или</span>
                     </div>
