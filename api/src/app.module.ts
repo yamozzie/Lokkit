@@ -18,6 +18,7 @@ import { File } from './files/entities/files.entity';
 import { APP_GUARD } from '@nestjs/core';
 import { AuthGuard } from './auth/guards/auth.guard';
 import { FilesModule } from './files/files.module';
+import { AuditLog } from './audit-log/entities/audit-log.entity';
 
 const envFile = process.env.NODE_ENV === 'production'
   ? '.env.production'
@@ -40,8 +41,8 @@ dotenv.config({ path: path.resolve(process.cwd(), envFile) });
       username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
-      entities: [User, Session, Folder, VaultItem, File],
-      synchronize: false
+      entities: [User, Session, Folder, VaultItem, File, AuditLog],
+      synchronize: process.env.NODE_ENV !== 'production'
     }),
   ],
   controllers: [AppController],

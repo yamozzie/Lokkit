@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { AuditAction, AuditEntity, AuditLogEntity } from './entities/audit-log.entity';
+import { AuditAction, AuditEntity, AuditLog } from './entities/audit-log.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
@@ -17,8 +17,8 @@ export class AuditLogService {
     private readonly logger = new Logger(AuditLogService.name);
 
     constructor(
-        @InjectRepository(AuditLogEntity)
-        private auditLogRepository: Repository<AuditLogEntity>
+        @InjectRepository(AuditLog)
+        private auditLogRepository: Repository<AuditLog>
     ) {}
 
     async log(params: LogEventParams): Promise<void> {

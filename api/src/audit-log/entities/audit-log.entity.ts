@@ -19,7 +19,7 @@ export enum AuditEntity {
 }
 
 @Entity('audit_log')
-export class AuditLogEntity {
+export class AuditLog {
     @PrimaryGeneratedColumn('uuid')
     id!: string;
 
