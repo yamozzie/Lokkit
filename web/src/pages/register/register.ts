@@ -1,4 +1,6 @@
-// временная заглушка
+
+import template from './register.html?raw'
+
 export function renderRegister(): void {
-    document.getElementById('app')!.innerHTML = '<h1>Register</h1>'
+    document.getElementById('app')!.innerHTML = template;
 }
