@@ -1,13 +1,45 @@
-<div class="register-page">
-    <div class="register-modal modal">
-        <header class="register-header header">
-            <div class="logo">
+<div class="login-page auth-page">
+    <div class="login-modal auth-modal">
+        <header class="login-header header">
+            <div class="auth-logo">
                 <div class="logo-div">
-                    <img src="/images/lokkit-logo.svg" alt="">
+                    <img src="/images/lokkit-logo.svg" class="auth-logo-icon" alt="">
                 </div>
-                <h1 class="logo-text">Lokkit</h1>
+                <h1 class="auth-logo-text">Lokkit</h1>
             </div>
             <h2 class="header__heading">Регистрация в Lokkit</h2>
+            <p class="header__description">Доступ к вашим зашифрованным данным.</p>
         </header>
+        <main class="auth-main">
+            <form name="registration-form" class="auth-form registration-form">
+                <div class="auth-form__div registration-form__div">
+                    <label class="auth-form__label registration-form__label">Имя</label>
+                    <input name="registration-form-name__input" 
+                    type="text" class="auth-form__input" placeholder="Иван Иванов">
+                </div>
+                <div class="auth-form__div registration-form__div">
+                    <label class="auth-form__label registration-form__label">Email</label>
+                    <input name="registration-form-email__input" 
+                    type="email" class="auth-form__input" placeholder="user@example.com">
+                </div>
+                <div class="auth-form__div registration-form__div">
+                    <label class="auth-form__label">Пароль</label>
+                    <input name="registration-form-password__input"
+                    type="password" class="auth-form__input" placeholder="Введите пароль">
+                </div>
+                <div class="auth-form__div registration-form__div">
+                    <label class="auth-form__label">Подтверждение пароля</label>
+                    <input name="registration-form-password__input"
+                    type="password" class="auth-form__input" placeholder="Подтвердите пароль">
+                </div>
+            </form>
+        </main>
+        <footer class="auth-footer registration-footer">
+            <button type="button" class="submit-button auth-button">Зарегистрироваться в Lokkit</button>
+            <div class="divider">
+            <span>или</span>
+            </div>
+            <button class="additional-button auth-button">Есть аккаунт?</button>
+        </footer>
     </div>
 </div>
