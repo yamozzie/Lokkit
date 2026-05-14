@@ -4,7 +4,7 @@ import '../../styles/register.css'
 import { router } from '../../router';
 import { authApi } from '../../api/auth';
 import { session } from '../../store/session';
-import { clearFormErrors, setFieldError } from '../../components/validation/dom-errors';
+import { clearFieldError, clearFormErrors, setFieldError } from '../../components/validation/dom-errors';
 import { validateEmail, validateName, validatePassword, validatePasswordConfirm } from '../../components/validation/rules';
 
 export function renderRegister(): void {
@@ -15,6 +15,44 @@ export function renderRegister(): void {
 
     const loginButton = document.querySelector('.additional-button')
     loginButton?.addEventListener('click', () => router.navigate('/login'))
+
+    const form = document.forms.namedItem('registration-form') as HTMLFormElement;
+    const nameInput = form?.elements.namedItem('registration-form-name__input') as HTMLInputElement;
+    const emailInput = form?.elements.namedItem('registration-form-email__input') as HTMLInputElement;
+    const passwordInput = form?.elements.namedItem('registration-form-password__input') as HTMLInputElement;
+
+    if (nameInput) {
+        nameInput.addEventListener('input', () => {
+            const error = validateName(nameInput.value)
+            if (error) {
+                setFieldError(nameInput, error)
+            } else {
+                clearFieldError(nameInput)
+            }
+        })
+    }
+
+    if (emailInput) {
+        emailInput.addEventListener('input', () => {
+            const error = validateEmail(emailInput.value)
+            if (error) {
+                setFieldError(emailInput, error)
+            } else {
+                clearFieldError(emailInput)
+            }
+        })
+    }
+
+    if (passwordInput) {
+        passwordInput.addEventListener('input', () => {
+            const error = validatePassword(passwordInput.value)
+            if (error.length > 0) {
+                setFieldError(passwordInput, error[0])
+            } else {
+                clearFieldError(passwordInput)
+            }
+        })
+    }
 }
 
 async function handleRegistration(): Promise<void> {

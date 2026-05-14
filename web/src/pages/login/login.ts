@@ -13,6 +13,7 @@ export function renderLogin(): void {
     loginButton?.addEventListener('click', handleLogin)
     const registerButton = document.querySelector('.additional-button')
     registerButton?.addEventListener('click', () => router.navigate('/register'))
+
 }
 
 async function handleLogin(): Promise<void> {

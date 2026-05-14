@@ -26,6 +26,10 @@ export function validatePassword(password: string): string[] {
         errors.push('Минимум 10 символов')
     }
 
+    if (value.length > 64) {
+        errors.push('Пароль должен быть не больше 64 символов')
+    }
+
     if (!/[a-z]/.test(value)) {
         errors.push('Нужна хотя бы 1 строчная буква')
     }
@@ -34,12 +38,16 @@ export function validatePassword(password: string): string[] {
         errors.push('Нужна хотя бы 1 заглавная буква')
     }
 
+    if(!/\d/.test(value)) {
+        errors.push('Нужна хотя бы 1 цифра')
+    }
+
     if (!/[^A-Za-z0-9]/.test(value)) {
         errors.push('Нужен хотя бы 1 спецсимвол')
     }
 
-    if (/(.)\1/.test(value)) {
-        errors.push('Нельзя повторять символы подряд')
+    if (/(.)\1\1/.test(value)) {
+        errors.push('Нельзя повторять один символ 3 раза подряд')
     }
 
     return errors
