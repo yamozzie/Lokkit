@@ -1,4 +1,6 @@
 import { authApi } from '../../api/auth';
+import { clearFormErrors, setFieldError } from '../../components/validation/dom-errors';
+import { validateEmail, validatePassword } from '../../components/validation/rules';
 import { router } from '../../router';
 import { session } from '../../store/session';
 import '../../styles/login.css'
@@ -17,13 +19,26 @@ async function handleLogin(): Promise<void> {
     const form = document.forms.namedItem('login-form') as HTMLFormElement;
     const emailInput = form?.elements.namedItem('login-form-email__input') as HTMLInputElement;
     const passwordInput = form?.elements.namedItem('login-form-password__input') as HTMLInputElement;
+
     const email = emailInput.value;
     const password = passwordInput.value;
 
-    if (!email || !password) {
-        console.error('Заполните все поля') // нужна функция для обработки ошибок
+    clearFormErrors(form)
+
+    const emailError = validateEmail(email)
+    if (emailError) {
+        setFieldError(emailInput, emailError)
+    }
+
+    const passwordError = validatePassword(password)
+    if (passwordError.length > 0) {
+        setFieldError(passwordInput, passwordError[0])
+    }
+
+    if (emailError || passwordError.length > 0) {
         return
-        }
+    }
+
     try {
         const result = await authApi.login({ email, password })
         session.setUser(result.user)

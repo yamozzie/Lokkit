@@ -1,6 +1,6 @@
 {
   "name": "lokkit",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Online storage of user credentials",
   "main": "index.js",
   "scripts": {

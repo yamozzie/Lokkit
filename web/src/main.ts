@@ -7,7 +7,7 @@ import { renderRegister } from './pages/register/register';
 
 function authGuard(handler: () => void): ()=> void {
   return () => {
-    if (!session.isAuthenticated) {
+    if (!session.isAuthenticated()) {
       router.navigate('/login')
       return
     }
