@@ -1,8 +1,11 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-    server: {
-        port: 5173,
+     server: {
+        proxy: {
+            '/auth': 'http://localhost:3000',
+            '/vault-items': 'http://localhost:3000',
+        }
     },
     preview: {
         port: 4173,

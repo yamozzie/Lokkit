@@ -17,6 +17,9 @@ export class User {
     @Column({ name: 'password_hash' })
     passwordHash!: string;
 
+    @Column({ name: 'encryption_salt', type: 'text', nullable: true })
+    encryptionSalt!: string | null;
+
     @CreateDateColumn({ name: 'created_at' })
     createdAt!: Date;
 

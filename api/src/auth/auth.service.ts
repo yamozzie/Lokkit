@@ -30,11 +30,13 @@ export class AuthService {
         }
 
         const passwordHash = await bcrypt.hash(dto.password, 12);
+        const encryptionSalt = crypto.randomBytes(16).toString('hex')
 
         const user = this.usersRepository.create({
             name: dto.name,
             email: dto.email,
             passwordHash,
+            encryptionSalt
         })
 
         await this.usersRepository.save(user);
@@ -94,6 +96,7 @@ export class AuthService {
         return {
             token,
             expiresAt,
+            encryptionSalt: user.encryptionSalt
         }
     }
 
