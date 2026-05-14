@@ -37,7 +37,11 @@ export class AuthController {
             expires: result.expiresAt
         })
 
-        return { message: 'User logged in successfully' };
+        return { 
+            message: 'User logged in successfully',
+            user: result.user,
+            encryptionSalt: result.encryptionSalt
+        };
     }
 
     @Post('logout')

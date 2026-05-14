@@ -96,7 +96,12 @@ export class AuthService {
         return {
             token,
             expiresAt,
-            encryptionSalt: user.encryptionSalt
+            encryptionSalt: user.encryptionSalt,
+            user: {
+                id: user.id,
+                name: user.name,
+                email: user.email
+            }
         }
     }
 

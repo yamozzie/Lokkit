@@ -6,7 +6,6 @@ export const authApi = {
         http.post<{ message: string; user: IUser; encryptionSalt: string }>('/auth/login', payload),
     register: (payload: { name: string; email: string; password: string }) =>
         http.post<{ message: string }>('/auth/register', payload),
-
     logout: () =>
         http.post<{ message: string }>('/auth/logout'),
 }

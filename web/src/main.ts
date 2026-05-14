@@ -15,7 +15,7 @@ function authGuard(handler: () => void): ()=> void {
   }
 }
 
-router.on('/', authGuard(renderDashboard));
+router.on('/dashboard', authGuard(renderDashboard));
 router.on('/register', renderRegister);
 router.on('/login', renderLogin);
 router.notFound(() => router.navigate('/login'));

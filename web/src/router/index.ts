@@ -18,8 +18,8 @@ class AppRouter {
     }
 
     private resolve(): void {
-        const hash = window.location.pathname || '/'
-        const route = this.routes.find(r => r.path === hash)
+        const path = window.location.pathname || '/'
+        const route = this.routes.find(r => r.path === path)
 
         if (route) {
             route.handler()
