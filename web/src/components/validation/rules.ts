@@ -1,3 +1,52 @@
+export type PasswordRule = {
+    id: string
+    label: string
+    test: (value: string) => boolean
+}
+
+export const passwordRules: PasswordRule[] = [
+    {
+        id: 'min-length',
+        label: 'Минимум 10 символов',
+        test: (value) => value.length >= 10,
+    },
+    {
+        id: 'max-length',
+        label: 'Максимум 64 символа',
+        test: (value) => value.length <= 64,
+    },
+    {
+        id: 'no-spaces',
+        label: 'Без пробелов',
+        test: (value) => !/\s/.test(value),
+    },
+    {
+        id: 'lowercase',
+        label: 'Хотя бы 1 строчная буква',
+        test: (value) => /[a-z]/.test(value),
+    },
+    {
+        id: 'uppercase',
+        label: 'Хотя бы 1 заглавная буква',
+        test: (value) => /[A-Z]/.test(value),
+    },
+    {
+        id: 'digit',
+        label: 'Хотя бы 1 цифра',
+        test: (value) => /\d/.test(value),
+    },
+    {
+        id: 'special',
+        label: 'Хотя бы 1 спецсимвол',
+        test: (value) => /[^A-Za-z0-9]/.test(value),
+    },
+    {
+        id: 'no-triple-repeat',
+        label: 'Нельзя повторять один символ 3 раза подряд',
+        test: (value) => !/(.)\1\1/.test(value),
+    },
+]
+
 export function validateEmail(email: string): string | null {
     const value = email.trim()
     if (!value) return 'Email обязателен'
@@ -22,35 +71,21 @@ export function validatePassword(password: string): string[] {
         return errors
     }
 
-    if (value.length < 10) {
-        errors.push('Минимум 10 символов')
-    }
-
-    if (value.length > 64) {
-        errors.push('Пароль должен быть не больше 64 символов')
-    }
-
-    if (!/[a-z]/.test(value)) {
-        errors.push('Нужна хотя бы 1 строчная буква')
-    }
-
-    if (!/[A-Z]/.test(value)) {
-        errors.push('Нужна хотя бы 1 заглавная буква')
-    }
-
-    if(!/\d/.test(value)) {
-        errors.push('Нужна хотя бы 1 цифра')
-    }
-
-    if (!/[^A-Za-z0-9]/.test(value)) {
-        errors.push('Нужен хотя бы 1 спецсимвол')
-    }
-
-    if (/(.)\1\1/.test(value)) {
-        errors.push('Нельзя повторять один символ 3 раза подряд')
+    for (const rule of passwordRules) {
+        if (!rule.test(value)) {
+            errors.push(rule.label)
+        }
     }
 
     return errors
+}
+
+export function getPasswordChecklist(password: string) {
+    return passwordRules.map(rule => ({
+        id: rule.id,
+        label: rule.label,
+        valid: rule.test(password)
+    }))
 }
 
 export function validatePasswordConfirm(password: string, confirm: string): string | null {

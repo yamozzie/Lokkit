@@ -3,7 +3,6 @@ import { clearFormErrors, setFieldError } from '../../components/validation/dom-
 import { validateEmail, validatePassword } from '../../components/validation/rules';
 import { router } from '../../router';
 import { session } from '../../store/session';
-import '../../styles/login.css'
 import template from './login.html?raw'
 
 export function renderLogin(): void {

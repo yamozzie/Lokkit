@@ -1,11 +1,11 @@
 
 import template from './register.html?raw'
-import '../../styles/register.css'
 import { router } from '../../router';
 import { authApi } from '../../api/auth';
 import { session } from '../../store/session';
 import { clearFieldError, clearFormErrors, setFieldError } from '../../components/validation/dom-errors';
-import { validateEmail, validateName, validatePassword, validatePasswordConfirm } from '../../components/validation/rules';
+import { validateEmail, validateName, validatePasswordConfirm } from '../../components/validation/rules';
+import { initPasswordChecklist } from '../../components/validation/password-checklist';
 
 export function renderRegister(): void {
     document.getElementById('app')!.innerHTML = template;
@@ -44,14 +44,7 @@ export function renderRegister(): void {
     }
 
     if (passwordInput) {
-        passwordInput.addEventListener('input', () => {
-            const error = validatePassword(passwordInput.value)
-            if (error.length > 0) {
-                setFieldError(passwordInput, error[0])
-            } else {
-                clearFieldError(passwordInput)
-            }
-        })
+        initPasswordChecklist(passwordInput)
     }
 }
 
@@ -74,13 +67,10 @@ async function handleRegistration(): Promise<void> {
     const emailError = validateEmail(email)
     if (emailError) setFieldError(emailInput, emailError)
 
-    const passwordError = validatePassword(password)
-    if(passwordError.length > 0) setFieldError(passwordInput, passwordError[0])
-
     const confirmError = validatePasswordConfirm(password, confirmPassword)
     if(confirmError) setFieldError(passwordInputConfirm, confirmError)
 
-    if (nameError || emailError || passwordError.length > 0 || confirmError) {
+    if (nameError || emailError || confirmError) {
         return
     }
     
