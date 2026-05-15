@@ -24,13 +24,14 @@ export class VaultItemsService {
             if (!folder) {
                 throw new NotFoundException('Folder not found')
             }
-            const item = this.vaultItemsRepository.create({
+        }
+
+        const item = this.vaultItemsRepository.create({
             ...dto,
             userId
         })
 
-            return await this.vaultItemsRepository.save(item)
-        }
+        return await this.vaultItemsRepository.save(item)
     }
 
     async findAll(userId: string) {
@@ -53,10 +54,10 @@ export class VaultItemsService {
             if (!folder) {
                 throw new NotFoundException('Folder not found')
             }
-            await this.findOne(userId, id)
-            
-            return await this.vaultItemsRepository.update({ id }, dto)
         }
+
+        await this.findOne(userId, id)
+        return await this.vaultItemsRepository.update({ id }, dto)
     }
 
     async delete(userId: string, id: string) {

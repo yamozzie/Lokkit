@@ -8,4 +8,6 @@ export const authApi = {
         http.post<{ message: string }>('/auth/register', payload),
     logout: () =>
         http.post<{ message: string }>('/auth/logout'),
+    me: () => 
+        http.get<IUser>('/auth/me')
 }

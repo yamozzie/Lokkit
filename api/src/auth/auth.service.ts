@@ -1,10 +1,10 @@
 import * as bcrypt from 'bcrypt';
 import * as crypto from 'crypto';
 
-import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { User } from '../users/user.entity';
-import { Repository } from 'typeorm';
+import { MoreThan, Repository } from 'typeorm';
 import { Session } from '../sessions/session.entity';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -120,5 +120,42 @@ export class AuthService {
             userAgent: ''
         })
         return { message: 'User logged out successfully' }
+    }
+
+    async getSessions(userId: string) {
+        return await this.sessionsRepository.find({
+            where: {
+                userId,
+                expiresAt: MoreThan(new Date())
+            },
+            select: ['id', 'createdAt', 'expiresAt', 'ipAddress', 'userAgent'],
+            order: { createdAt: 'DESC' }
+        })
+    }
+
+    async deleteSession(userId: string, sessionId: string) {
+        const result = await this.sessionsRepository.delete({
+            id: sessionId,
+            userId
+        })
+
+        if (result.affected === 0) {
+            throw new NotFoundException('Session not found')
+        }
+
+        await this.auditLogService.log({
+            userId,
+            action: AuditAction.LOGOUT,
+            entityType: AuditEntity.SESSION,
+            entityId: sessionId,
+            ipAddress: '',
+            userAgent: ''
+        })
+
+        return { message: 'Session deleted successfully' }
+    }
+
+    async logoutAll(userId: string) {
+        await this.sessionsRepository.delete({ userId })
     }
 }

@@ -4,6 +4,7 @@ import { session } from './store/session'
 import { renderDashboard } from './pages/dashboard/dashboard';
 import { renderLogin } from './pages/login/login';
 import { renderRegister } from './pages/register/register';
+import { authApi } from './api/auth';
 
 function authGuard(handler: () => void): ()=> void {
   return () => {
@@ -15,9 +16,22 @@ function authGuard(handler: () => void): ()=> void {
   }
 }
 
-router.on('/dashboard', authGuard(renderDashboard));
-router.on('/register', renderRegister);
-router.on('/login', renderLogin);
-router.notFound(() => router.navigate('/login'));
+async function bootstrap(): Promise<void> {
+  if (!session.isAuthenticated()) {
+    try {
+      const user = await authApi.me()
+      session.setUser(user)
+    } catch {
 
-router.start();
+    }
+  }
+
+  router.on('/dashboard', authGuard(renderDashboard));
+  router.on('/register', renderRegister);
+  router.on('/login', renderLogin);
+  router.notFound(() => router.navigate('/login'));
+
+  router.start();
+}
+
+bootstrap()

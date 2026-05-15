@@ -1,4 +1,4 @@
-import { Body, Controller, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseUUIDPipe, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -52,6 +52,44 @@ export class AuthController {
         @Res({ passthrough: true }) res: Response
     ) {
         await this.authService.logout(session.id, user.id)
+        res.clearCookie('session_token')
+    }
+    
+    @Get('me')
+    @UseGuards(AuthGuard)
+    async me(
+        @CurrentUser() user: User
+    ) {
+        return {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            lastLoginAt: user.lastLoginAt
+        }
+    }
+
+    @Get('sessions')
+    async sessions(
+        @CurrentUser() user: User
+    ) {
+        return this.authService.getSessions(user.id)
+    }
+
+    @Delete('sessions/:id')
+    async deleteSession(
+        @CurrentSession() user: User,
+        @Param('id', ParseUUIDPipe) id: string
+    ) {
+        return this.authService.deleteSession(user.id, id)
+    }
+
+    @Post('logout-all')
+    @UseGuards(AuthGuard)
+    async logoutAll(
+        @CurrentUser() user: User,
+        @Res({ passthrough: true }) res: Response
+    ) {
+        await this.authService.logoutAll(user.id)
         res.clearCookie('session_token')
     }
 }
