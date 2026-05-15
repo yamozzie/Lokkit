@@ -1,4 +1,5 @@
-// временная заглушка
+import template from './dashboard.html?raw'
+
 export function renderDashboard(): void {
-    document.getElementById('app')!.innerHTML = '<h1>Dashboard</h1>'
+    document.getElementById('app')!.innerHTML = template
 }
