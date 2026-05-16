@@ -1,10 +1,17 @@
 :root {
     --bg-color: #080C12;
-    --bg-modal-color: #0F1318;
-    --main-font-family: Arial, Helvetica, sans-serif;
+    --bg-accent-color: #0F1318;
+    --bg-secondary-color: #2A3A50;
+    --bg-avatar-color: #1A2A40;
+    --bg-sidebar-button-color: #1E2530FA;
+    --font-main-family: Arial, Helvetica, sans-serif;
     --accent-font-family: DM-Sans;
-    --logo-font-family: DM-Mono;
-    --main-font-color: #DDE5EE;
-    --accent-font-color: #8099B8;
-    --border-color: #1A2028;
+    --font-main-color: #DDE5EE;
+    --font-accent-color: #93B4D4;
+    --font-secondary-color: #5A7AAA;
+    --font-sidebar-color: #3B82F6;
+    --font-sidebar-active-color: #60a5fa;
+    --font-desc-color: #3A5070;
+    --font-logo-family: DM-Mono;
+    --border-color: #1E2530;
 }

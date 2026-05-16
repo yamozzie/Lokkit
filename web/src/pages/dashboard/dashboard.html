@@ -1,3 +1,59 @@
 <div class="dashboard-page">
-    
+    <header class="dashboard-header">
+        <div class="dashboard-header__logo-div">
+            <img class="dashboard-header__logo-img" src="/images/lokkit-logo.svg" alt="">
+            <h1 class="dashboard-header__logo-text">Lokkit</h1>
+        </div>
+        <nav class="header-nav">
+            <button class="header-nav__notification-button header-nav__button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 15 15">
+                <path stroke="#6a8aaa" stroke-linejoin="round" stroke-width="1.2" d="M7.5 1.5a5 5 0 0 1 5 5v3l1 1.5h-12l1-1.5v-3a5 5 0 0 1 5-5Z"/>
+                <path stroke="#6a8aaa" stroke-linecap="round" stroke-width="1.2" d="M6 12a1.5 1.5 0 0 0 3 0"/>
+                </svg>
+            </button>
+            <button class="header-nav__avatar">
+                <p>АС</p>
+            </button>
+        </nav>
+    </header>
+    <section class="dashboard-main-section">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h2 class="sidebar-section__name">Хранилище</h2>
+                <div class="sidebar-item sidebar-active">
+                    <svg class="s-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M5 8h6M5 10.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                    <p class="sidebar-text">Все записи</p>
+                    <span class="sidebar-count">0</span>
+                </div>
+                <div class="sidebar-item">
+                    <svg class="s-icon" viewBox="0 0 16 16" fill="none"><path d="M13 5.5L8 2 3 5.5v5L8 14l5-3.5v-5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                    <p class="sidebar-text">Пароли</p>
+                    <span class="sidebar-count">0</span>
+                </div>
+                <div class="sidebar-item">
+                    <svg class="s-icon" viewBox="0 0 16 16" fill="none"><path d="M4 2h5l3 3v9H4V2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M9 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <p class="sidebar-text">Файлы</p>
+                    <span class="sidebar-count">0</span>
+                </div>
+                <div class="sidebar-item">
+                    <svg class="s-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+                        <path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                    <p class="sidebar-text">Карты</p>
+                    <span class="sidebar-count">0</span>
+                </div>
+                <div class="sidebar-item">
+                    <svg class="s-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M2 14a6 6 0 0 1 12 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                    <p class="sidebar-text">Заметки</p>
+                    <span class="sidebar-count">0</span>
+                </div>
+            </div>
+            <hr class="sidebar-divider">
+            <div class="sidebar-section">
+                <h2 class="sidebar-section__name">Папки</h2>
+            </div>
+        </aside>
+        <main class="dashboard-main"></main>
+    </section>
 </div>

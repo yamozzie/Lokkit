@@ -6,9 +6,9 @@
 }
 
 .auth-modal {
-    background-color: var(--bg-modal-color);
-    color: var(--main-font-color);
-    font-family: var(--main-font-family);
+    background-color: var(--bg-accent-color);
+    color: var(--font-main-color);
+    font-family: var(--font-main-family);
     padding: 20px;
     border: 0.5px solid var(--border-color);
     border-radius: 15px;
@@ -27,7 +27,7 @@
 
 .auth-logo-text {
     font-size: 24px;
-    font-family: var(--logo-font-family);
+    font-family: var(--font-logo-family);
 }
 
 .header__heading {
@@ -36,7 +36,7 @@
 }
 
 .header__description {
-    color: var(--accent-font-color);
+    color: var(--font-accent-color);
     font-size: 14px;
 }
 
@@ -146,5 +146,5 @@
 .additional-button:hover {
     background-color: #121923;
     border-color: #31445e;
-    color: #fff;
+    color: var(--font-main-color);
 }
