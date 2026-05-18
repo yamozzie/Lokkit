@@ -16,7 +16,7 @@
             </button>
         </nav>
     </header>
-    <section class="dashboard-main-section">
+    <div class="app-body">
         <aside class="sidebar">
             <section class="sidebar-section">
                 <h2 class="sidebar-section__name">Хранилище</h2>
@@ -63,8 +63,8 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16">
                             <path stroke="#3b82f6" stroke-linejoin="round" stroke-width="1.2" d="M2 5a1 1 0 0 1 1-1h3.5l1 1.5H13a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" opacity=".8"/>
                         </svg>
-                        <p class="sidebar-text">ff</p>
-                        <span class="sidebar-count">12</span>
+                        <p class="sidebar-text"></p>
+                        <span class="sidebar-count"></span>
                     </div>
                 </template>
             </section>
@@ -72,6 +72,44 @@
                 <p class="sidebar-info__version">v 0.7.2</p>
             </section>
         </aside>
-        <main class="dashboard-main"></main>
-    </section>
+        <main class="dashboard-main">
+            <div class="main-header">
+                <h3 class="main-title">Все записи</h3>
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 14 14">
+                        <path stroke="#3a5070" stroke-width="1.3" d="M6 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+                        <path stroke="#3a5070" stroke-linecap="round" stroke-width="1.3" d="M9.5 9.5 12 12"/>
+                    </svg>
+                    <input class="main-search-input" type="text" placeholder="Поиск по записям, папкам...">
+                </div>
+                <button class="main-create-el-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 13 13">
+                        <path stroke="#fff" stroke-linecap="round" stroke-width="1.6" d="M6.3.8v11M.8 6.3h11"/>
+                    </svg>
+                    <span>Создать запись</span>
+                </button>
+            </div>
+            <section class="vault-grid">
+                <div class="vault-card">
+                    <div class="card-header">
+                        <span class="card-icon">M</span>
+                        <div class="card-meta">
+                            <h4 class="card-name">Microsoft</h4>
+                        </div>
+                        <div class="card-menu">
+                            <svg width="16" height="16" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="3" r="1" fill="currentColor"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="11" r="1" fill="currentColor"/></svg>
+                        </div>
+                    </div>
+                    <div class="card-field">
+                            <span class="field-label">login</span>
+                            <span class="field-value"></span>
+                            <svg class="field-copy" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                                <rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M3 8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.2"/>
+                            </svg>
+                        </div>
+                </div>
+            </section>
+    </main>
+    </div>
 </div>

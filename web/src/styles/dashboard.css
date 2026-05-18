@@ -61,7 +61,7 @@
     color: var(--font-accent-color);
 }
 
-.dashboard-main-section {
+.app-body {
     display: flex;
     flex: 1;
     min-height: 0;
@@ -151,4 +151,89 @@
 .sidebar-info-section {
     margin-top: 0;
     color: var(--font-desc-color);
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.main-header {
+    padding: 20px 24px 16px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.main-title {
+    flex: 1;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-accent-color);
+    border: 0.5px solid var(--border-color);
+    border-radius: 8px;
+    padding: 7px 12px;
+    flex: 1;
+    max-width: 320px;
+}
+
+.search-box input {
+    background: transparent;
+    font-size: 12px;
+    width: 100%;
+}
+
+.search-box input::placeholder {
+    color: var(--font-desc-color);
+}
+
+.main-create-el-button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    background-color: var(--btn-main-color);
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.vault-grid {
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.vault-card {
+    background-color: var(--bg-accent-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    position: relative;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.card-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-menu {
+    color: var(--bg-secondary-color);
 }
