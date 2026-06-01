@@ -1,4 +1,4 @@
-export async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>): Promise<CryptoKey> {
+export async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey> {
     const encoder = new TextEncoder()
     
     const keyMaterial = await crypto.subtle.importKey(
@@ -12,7 +12,7 @@ export async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>)
     return crypto.subtle.deriveKey(
         {
             name: 'PBKDF2',
-            salt,
+            salt: salt as BufferSource,
             iterations: 100000,
             hash: 'SHA-256',
         },
@@ -23,12 +23,12 @@ export async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>)
     )
 }
 
-export function hexToBytes(value: string): Uint8Array<ArrayBuffer> {
+export function hexToBytes(value: string): Uint8Array {
     if (value.length % 2 !== 0) {
         throw new Error('Invalid hex length')
     }
 
-    const bytes = new Uint8Array(new ArrayBuffer(value.length / 2))
+    const bytes = new Uint8Array(value.length / 2)
     for (let i = 0; i < value.length; i += 2) {
         const byte = Number.parseInt(value.slice(i, i + 2), 16)
         if (Number.isNaN(byte)) {

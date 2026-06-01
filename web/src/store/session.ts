@@ -10,13 +10,13 @@ export const session = {
         state.user = user;
     },
     getUser(): IUser | null {
-        return state.user
+        return state.user;
     },
     setMasterKey(masterKey: CryptoKey): void {
         state.masterKey = masterKey;
     },
     getMasterKey(): CryptoKey | null {
-        return state.masterKey
+        return state.masterKey;
     },
     clear(): void {
         state.user = null

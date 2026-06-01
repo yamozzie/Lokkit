@@ -107,7 +107,7 @@ async function renderItems(items: VaultItem[]): Promise<void> {
         tag.textContent = typeLabel(item.type)
         icon.textContent = typeIcon(item.type)
 
-        const details = await extractItemDetails(item, masterKey)
+        const details = await decryptItemFields(item, masterKey)
 
         const firstLabel = fields[0].querySelector('.field-label')
         const firstValue = fields[0].querySelector('.field-value')
@@ -125,7 +125,7 @@ async function renderItems(items: VaultItem[]): Promise<void> {
     }
 }
 
-async function extractItemDetails(item: VaultItem, masterKey: CryptoKey | null): Promise<Array<{ label: string; value: string }>> {
+async function decryptItemFields(item: VaultItem, masterKey: CryptoKey | null): Promise<Array<{ label: string; value: string }>> {
     if (!masterKey) {
         return [{ label: 'Статус', value: 'Требуется повторный вход' }]
     }
@@ -197,7 +197,7 @@ function getCreateRecordModalHtml(folders: Folder[]): string {
 
                     <div class="form-group" data-field="password">
                         <label class="form-label" for="record-password">Пароль</label>
-                        <input class="form-input" id="record-password" name="password" type="text">
+                        <input class="form-input" id="record-password" name="password" type="password">
                     </div>
 
                     <div class="form-group" data-field="url">
@@ -284,12 +284,14 @@ async function submitCreateRecord(form: HTMLFormElement): Promise<void> {
         payload = {
             text: (form.elements.namedItem('text') as HTMLTextAreaElement).value,
         }
-    } else {
+    } else if (type === 'login') {
         payload = {
             login: (form.elements.namedItem('login') as HTMLInputElement).value,
             password: (form.elements.namedItem('password') as HTMLInputElement).value,
             url: (form.elements.namedItem('url') as HTMLInputElement).value,
         }
+    } else {
+        return
     }
 
     const encrypted = await encrypt(JSON.stringify(payload), masterKey)
