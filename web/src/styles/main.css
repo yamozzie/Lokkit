@@ -4,3 +4,4 @@
 @import url('./globals.css');
 @import url('./passwordChecklist.css');
 @import url('./dashboard.css');
+@import url('../components/modals/modal.css');

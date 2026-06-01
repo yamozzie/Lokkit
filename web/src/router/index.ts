@@ -1,3 +1,5 @@
+import { closeModal } from "../components/modals/modal";
+
 class AppRouter {
     private routes: Array<{ path: string; handler: () => void }> = [];
     private notFoundHandler: () => void = () => this.navigate('/login')
@@ -8,6 +10,7 @@ class AppRouter {
     }
 
     navigate(path: string) {
+        closeModal()
         history.pushState(null, '', path)
         this.resolve()
     }
