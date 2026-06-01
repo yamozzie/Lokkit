@@ -23,6 +23,23 @@ export async function deriveKey(password: string, salt: Uint8Array<ArrayBuffer>)
     )
 }
 
+export function hexToBytes(value: string): Uint8Array<ArrayBuffer> {
+    if (value.length % 2 !== 0) {
+        throw new Error('Invalid hex length')
+    }
+
+    const bytes = new Uint8Array(new ArrayBuffer(value.length / 2))
+    for (let i = 0; i < value.length; i += 2) {
+        const byte = Number.parseInt(value.slice(i, i + 2), 16)
+        if (Number.isNaN(byte)) {
+            throw new Error('Invalid hex value')
+        }
+        bytes[i / 2] = byte
+    }
+
+    return bytes
+}
+
 export async function encrypt(data: string, key: CryptoKey): Promise<{ encryptedData: string; iv: string }> {
     const encoder = new TextEncoder()
     const iv = crypto.getRandomValues(new Uint8Array(12))

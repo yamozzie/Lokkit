@@ -229,6 +229,11 @@
     margin-bottom: 10px;
 }
 
+.card-icon {
+    width: 22px;
+    text-align: center;
+}
+
 .card-field {
     display: flex;
     align-items: center;
@@ -279,4 +284,9 @@
     background-color: var(--bg-sidebar-button-color);
     border: 1px solid var(--border-color);
     border-radius: 4px;
+}
+
+.vault-grid__empty {
+    color: var(--font-desc-color);
+    font-size: 13px;
 }

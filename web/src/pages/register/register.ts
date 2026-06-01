@@ -6,6 +6,7 @@ import { session } from '../../store/session';
 import { clearFieldError, clearFormErrors, setFieldError } from '../../components/validation/dom-errors';
 import { validateEmail, validateName, validatePasswordConfirm } from '../../components/validation/rules';
 import { initPasswordChecklist } from '../../components/validation/password-checklist';
+import { deriveKey, hexToBytes } from '../../crypto';
 
 export function renderRegister(): void {
     document.getElementById('app')!.innerHTML = template;
@@ -77,7 +78,9 @@ async function handleRegistration(): Promise<void> {
     try {
         await authApi.register({ name, email, password });
         const loginResult = await authApi.login({ email, password })
+        const masterKey = await deriveKey(password, hexToBytes(loginResult.encryptionSalt))
         session.setUser(loginResult.user)
+        session.setMasterKey(masterKey)
         router.navigate('/dashboard')
     } catch(e) {
         console.error('Ошибка регистрации')

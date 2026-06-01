@@ -3,6 +3,7 @@ import { clearFormErrors, setFieldError } from '../../components/validation/dom-
 import { validateEmail, validatePassword } from '../../components/validation/rules';
 import { router } from '../../router';
 import { session } from '../../store/session';
+import { deriveKey, hexToBytes } from '../../crypto';
 import template from './login.html?raw'
 
 export function renderLogin(): void {
@@ -41,7 +42,9 @@ async function handleLogin(): Promise<void> {
 
     try {
         const result = await authApi.login({ email, password })
+        const masterKey = await deriveKey(password, hexToBytes(result.encryptionSalt))
         session.setUser(result.user)
+        session.setMasterKey(masterKey)
         router.navigate('/dashboard')
     } catch (e) {
         console.error('Неверный email или пароль')

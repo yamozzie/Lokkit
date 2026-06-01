@@ -24,30 +24,30 @@
                     <svg class="s-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.2"/>
                     <path d="M5 8h6M5 10.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
                     <p class="sidebar-text">Все записи</p>
-                    <span class="sidebar-count">0</span>
+                    <span class="sidebar-count" data-count="all">0</span>
                 </div>
                 <div class="sidebar-item">
                     <svg class="s-icon" viewBox="0 0 16 16" fill="none"><path d="M13 5.5L8 2 3 5.5v5L8 14l5-3.5v-5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
                     <p class="sidebar-text">Пароли</p>
-                    <span class="sidebar-count">0</span>
+                    <span class="sidebar-count" data-count="login">0</span>
                 </div>
                 <div class="sidebar-item">
                     <svg class="s-icon" viewBox="0 0 16 16" fill="none"><path d="M4 2h5l3 3v9H4V2z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
                         <path d="M9 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                     <p class="sidebar-text">Файлы</p>
-                    <span class="sidebar-count">0</span>
+                    <span class="sidebar-count" data-count="file">0</span>
                 </div>
                 <div class="sidebar-item">
                     <svg class="s-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
                         <path d="M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
                     <p class="sidebar-text">Карты</p>
-                    <span class="sidebar-count">0</span>
+                    <span class="sidebar-count" data-count="card">0</span>
                 </div>
                 <div class="sidebar-item">
                     <svg class="s-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M2 14a6 6 0 0 1 12 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
                     <p class="sidebar-text">Заметки</p>
-                    <span class="sidebar-count">0</span>
+                    <span class="sidebar-count" data-count="note">0</span>
                 </div>
             </section>
             <hr class="sidebar-divider">
@@ -58,6 +58,7 @@
                         <path stroke="#4a5568" stroke-linecap="round" d="M5.5.5v10m-5-5h10"/>
                     </svg>
                 </div>
+                <div id="sidebar-folders"></div>
                 <template id="sidebar-folder-template">
                     <div class="sidebar-folder sidebar-item">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16">
@@ -82,15 +83,16 @@
                     </svg>
                     <input class="main-search-input" type="text" placeholder="Поиск по записям, папкам...">
                 </div>
-                <button class="main-create-el-button">
+                <button class="main-create-el-button" id="create-record-button">
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 13 13">
                         <path stroke="#fff" stroke-linecap="round" stroke-width="1.6" d="M6.3.8v11M.8 6.3h11"/>
                     </svg>
                     <span>Создать запись</span>
                 </button>
             </div>
-            <section class="vault-grid">
-                <template class="vault-card">
+            <section class="vault-grid" id="vault-grid"></section>
+            <template id="vault-card-template">
+                <article class="vault-card">
                     <div class="card-header">
                         <span class="card-icon"></span>
                         <div class="card-meta">
@@ -103,24 +105,16 @@
                     <div class="card-field">
                         <span class="field-label"></span>
                         <span class="field-value"></span>
-                        <svg class="field-copy" width="12" height="12" viewBox="0 0 12 12" fill="none">
-                            <rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/>
-                            <path d="M3 8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.2"/>
-                        </svg>
                     </div>
                     <div class="card-field">
                         <span class="field-label"></span>
                         <span class="field-value"></span>
-                        <svg class="field-copy" width="12" height="12" viewBox="0 0 12 12" fill="none">
-                            <rect x="4" y="4" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/>
-                            <path d="M3 8H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.2"/>
-                        </svg>
                     </div>
                     <div class="card-footer">
                         <span class="card-tag"></span>
                     </div>
-                </е>
-            </section>
-    </main>
+                </article>
+            </template>
+        </main>
     </div>
 </div>
