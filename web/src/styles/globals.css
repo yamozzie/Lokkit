@@ -6,6 +6,7 @@
 
 html {
     background-color: var(--bg-color);
+    font-family: var(--main-font-family);
 }
 
 body {
@@ -19,6 +20,12 @@ input {
     color: currentColor;
     font-family: inherit;
     font-size: inherit;
+}
+
+input {
+    -webkit-appearance: none;
+    appearance: none;
+    outline: none;
 }
 
 h1,

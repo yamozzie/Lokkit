@@ -1,14 +1,8 @@
 <div class="login-page auth-page">
     <div class="login-modal auth-modal">
         <header class="login-header header">
-            <div class="auth-logo">
-                <div class="logo-div">
-                    <img src="/images/lokkit-logo.svg" class="auth-logo-icon" alt="">
-                </div>
-                <h1 class="auth-logo-text">Lokkit</h1>
-            </div>
-            <h2 class="header__heading">Регистрация в Lokkit</h2>
-            <p class="header__description">Доступ к вашим зашифрованным данным.</p>
+            <h2 class="header__heading">Регистрация</h2>
+            <p class="header__description">Уже есть аккаунт? <button class="additional-button">Войти</button></p>
         </header>
         <main class="auth-main">
             <form name="registration-form" class="auth-form registration-form">
@@ -30,16 +24,12 @@
                 <div class="auth-form__div registration-form__div">
                     <label class="auth-form__label">Подтверждение пароля</label>
                     <input name="registration-form-password__input-confirm"
-                    type="password" class="auth-form__input" placeholder="Подтвердите пароль">
+                    type="password" class="auth-form__input" placeholder="Повторите пароль">
                 </div>
             </form>
         </main>
         <footer class="auth-footer registration-footer">
-            <button type="button" class="submit-button auth-button">Зарегистрироваться в Lokkit</button>
-            <div class="divider">
-            <span>или</span>
-            </div>
-            <button class="additional-button auth-button">Есть аккаунт?</button>
+            <button type="button" class="submit-button auth-button">Создать аккаунт</button>
         </footer>
     </div>
 </div>
