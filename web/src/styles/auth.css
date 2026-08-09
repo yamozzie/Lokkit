@@ -95,6 +95,13 @@
     color: #802424;
 }
 
+.info-box {
+    margin: 0;
+    background-color: var(--accent-bg-color);
+    border-color: var(--accent-color);
+    color: var(--secondary-color);
+}
+
 .auth-form-error {
     font-size: 12px;
     color: #FF0000;
