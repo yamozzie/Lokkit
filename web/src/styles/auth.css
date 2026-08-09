@@ -23,6 +23,18 @@
     font-size: 15px;
 }
 
+.additional-button {
+    background-color: transparent;
+    color: var(--accent-color);
+    padding: 0;
+}
+
+.additional-button:hover {
+    font-weight: 600;
+    transition: 
+    font-weight 0.15s;
+}
+
 .auth-main {
     color: var(--secondary-color);
     margin-top: 20px;
@@ -64,39 +76,48 @@
     color: var(--input-ph-color);
 }
 
+.caution-box {
+    margin: 16px 0;
+    padding: 10px 12px;
+    display: flex;
+    gap: 5px;
+    background-color: rgba(128, 36, 36, 35%);
+    border: 1px solid #802424;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.caution-image {
+    flex-shrink: 0;
+}
+
+.caution-text {
+    color: #802424;
+}
+
 .auth-form-error {
     font-size: 12px;
     color: #FF0000;
+}
+
+.confirmation__div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
 }
 
 .auth-footer {
     display: flex;
     flex-direction: column;
     gap: 25px;
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 .auth-button {
     height: 48px;
     font-size: 14px;
     border-radius: 10px;
-}
-
-.divider {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-transform: uppercase;
-    font-size: 10px;
-    color: #4A6278;
-}
-
-.divider::before,
-.divider::after {
-    content: '';
-    flex: 1;
-    height: 0.5px;
-    background-color: #1B2430;
 }
 
 .submit-button {
@@ -109,23 +130,16 @@
     opacity 0.15s;
 }
 
-.submit-button:hover {
+.submit-button:not(:disabled):hover {
     transform: translateY(-2px);
     box-shadow:  0 14px 25px rgba(142, 142, 142, 0.3);
 }
 
+.submit-button:disabled {
+    cursor: not-allowed;
+    background-color: var(--accent-disabled-color);
+}
+
 .submit-button:active {
     transform: translateY(0px);
-}
-
-.additional-button {
-    background-color: transparent;
-    color: var(--accent-color);
-    padding: 0;
-}
-
-.additional-button:hover {
-    font-weight: 600;
-    transition: 
-    font-weight 0.15s;
 }

@@ -2,6 +2,7 @@
     --main-font-family: Golos-Text;
     --main-color: #000000;
     --accent-color: #782D8B;
+    --accent-disabled-color: rgba(120, 45, 139, 50%);
     --secondary-color: #807583;
     --bg-color: #FCF2FF;
     --input-ph-color: #BDB0C1;

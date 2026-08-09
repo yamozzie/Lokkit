@@ -10,7 +10,7 @@ import { initPasswordChecklist } from '../../components/validation/password-chec
 export function renderRegister(): void {
     document.getElementById('app')!.innerHTML = template;
 
-    const registerButton = document.querySelector('.submit-button')
+    const registerButton = document.querySelector('.submit-button') as HTMLButtonElement;
     registerButton?.addEventListener('click', handleRegistration)
 
     const loginButton = document.querySelector('.additional-button')
@@ -20,6 +20,8 @@ export function renderRegister(): void {
     const nameInput = form?.elements.namedItem('registration-form-name__input') as HTMLInputElement;
     const emailInput = form?.elements.namedItem('registration-form-email__input') as HTMLInputElement;
     const passwordInput = form?.elements.namedItem('registration-form-password__input') as HTMLInputElement;
+
+    const confirmCheckbox = document.getElementById('registration-confirm-checkbox') as HTMLInputElement;
 
     if (nameInput) {
         nameInput.addEventListener('input', () => {
@@ -46,6 +48,10 @@ export function renderRegister(): void {
     if (passwordInput) {
         initPasswordChecklist(passwordInput)
     }
+
+    registerButton.disabled = !confirmCheckbox.checked;
+    confirmCheckbox.addEventListener('change', () => registerButton.disabled = !confirmCheckbox.checked);
+    
 }
 
 async function handleRegistration(): Promise<void> {

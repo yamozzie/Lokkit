@@ -27,6 +27,21 @@
                     type="password" class="auth-form__input" placeholder="Повторите пароль">
                 </div>
             </form>
+            <div class="caution-box">
+                <svg class="caution-image" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 20 20">
+                    <path stroke="#802424" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 18.333S16.667 15 16.667 10V4.167L10 1.667l-6.667 2.5V10c0 5 6.667 8.333 6.667 8.333"/>
+                    <path fill="#802424" d="M9.167 5.669v4.233a.833.833 0 1 0 1.666 0V5.669a.834.834 0 0 0-1.666 0M10 14.167a.833.833 0 1 0 0-1.667.833.833 0 0 0 0 1.667"/>
+                </svg> 
+                <p><span class="caution-text">Мастер-пароль невозможно восстановить.</span>  
+                    Он шифрует всё хранилище и не хранится на сервере — запомните его или сохраните в надёжном месте.</p>
+            </div>
+            <div class="confirmation__div">
+                <label class="checkbox">
+                    <input type="checkbox" name="confirm-checkbox" id="registration-confirm-checkbox" class="checkbox-input">
+                    <span class="checkbox-box"></span>
+                </label>
+                <p>Я понимаю, что мастер-пароль невозможно восстановить</p>
+            </div>
         </main>
         <footer class="auth-footer registration-footer">
             <button type="button" class="submit-button auth-button">Создать аккаунт</button>
